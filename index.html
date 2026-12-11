@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Casa Mangue — Restaurante em Boa Viagem, Recife</title>
+    <meta name="description" content="Casa Mangue — cozinha nordestina contemporânea em Boa Viagem, Recife. Veja o cardápio, monte seu pedido e reserve sua mesa pelo WhatsApp." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#FBF5EC;
+        --bg-soft:#F4EAD9;
+        --surface:#FFFFFF;
+        --surface-2:#FFF9F1;
+        --ink:#241811;
+        --muted:#71604F;
+        --line:#E7D9C4;
+        --accent:#B8481B;
+        --accent-strong:#9C3A12;
+        --accent-soft:#F9E3D3;
+        --green:#2E5238;
+        --green-soft:#E2EDDF;
+        --gold:#C08A2D;
+        --wa:#1FA855;
+        --wa-strong:#178A44;
+        --shadow:0 18px 40px rgba(60,32,10,.14);
+        --shadow-sm:0 6px 18px rgba(60,32,10,.10);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#16100B;
+          --bg-soft:#1E150E;
+          --surface:#221910;
+          --surface-2:#2A1F14;
+          --ink:#F4E9D8;
+          --muted:#BCA98F;
+          --line:#3B2C1D;
+          --accent:#E4713A;
+          --accent-strong:#F0834C;
+          --accent-soft:#3A2415;
+          --green:#7FB98A;
+          --green-soft:#22351F;
+          --gold:#D9A94E;
+          --shadow:0 18px 40px rgba(0,0,0,.45);
+          --shadow-sm:0 6px 18px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:2.75rem; }
+      button{font:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+      h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
+      .section{padding:72px 0}
+      .section-head{max-width:640px;margin-bottom:34px}
+      .section-head h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;margin-bottom:10px}
+      .section-head p{color:var(--muted);margin:0;font-size:1.02rem}
+      .tag{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+        color:var(--accent);margin-bottom:14px;
+      }
+      .tag::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+
+      /* ---------- Header ---------- */
+      header.site{
+        position:sticky;top:0;z-index:60;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+      .brand-mark{
+        width:44px;height:44px;border-radius:50%;flex:none;
+        background:var(--accent);color:#FFF6EA;
+        display:grid;place-items:center;
+        font-family:"Playfair Display",serif;font-weight:800;font-size:1.15rem;
+      }
+      .brand b{font-family:"Playfair Display",serif;font-size:1.3rem;display:block;line-height:1;white-space:nowrap}
+      .brand small{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+      @media(max-width:560px){
+        .brand b{font-size:1.12rem}
+        .brand small{font-size:.62rem;letter-spacing:.08em}
+        .brand-mark{width:38px;height:38px;font-size:1rem}
+        .nav .btn{padding:9px 14px;font-size:.88rem}
+      }
+      .nav-links{display:none;gap:4px}
+      .nav-links a{
+        text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink);
+        padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+      }
+      .nav-links a:hover{background:var(--bg-soft)}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        border:0;border-radius:999px;padding:12px 22px;
+        font-weight:800;font-size:.98rem;text-decoration:none;min-height:48px;
+        transition:transform .15s ease, background .15s ease;
+      }
+      .btn:active{transform:scale(.97)}
+      .btn-wa{background:var(--wa);color:#fff}
+      .btn-wa:hover{background:var(--wa-strong)}
+      .btn-accent{background:var(--accent);color:#FFF7EC}
+      .btn-accent:hover{background:var(--accent-strong)}
+      .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+      .btn-ghost:hover{border-color:var(--muted)}
+      .btn-sm{padding:9px 16px;min-height:44px;font-size:.9rem}
+      .nav .btn{padding:10px 18px}
+      @media(min-width:860px){ .nav-links{display:flex} }
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;color:#FFF8EE;overflow:hidden}
+      .hero-bg{position:absolute;inset:0}
+      .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+      .hero-bg::after{
+        content:"";position:absolute;inset:0;
+        background:linear-gradient(100deg, rgba(20,10,4,.88) 0%, rgba(20,10,4,.62) 46%, rgba(20,10,4,.18) 78%, rgba(20,10,4,.05) 100%);
+      }
+      .hero-inner{position:relative;padding:84px 0 76px;max-width:640px}
+      .hero .tag{color:#F2B183}
+      .hero .tag::before{background:#F2B183}
+      .hero h1{font-size:clamp(2.5rem,7vw,4.3rem);font-weight:800;margin-bottom:16px}
+      .hero h1 em{font-style:italic;color:#F6C177}
+      .hero p.lead{font-size:1.13rem;line-height:1.6;color:#F3E4D2;margin:0 0 26px;max-width:520px}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+      .hero .btn-ghost{color:#FFF3E2;border-color:rgba(255,240,220,.45)}
+      .hero .btn-ghost:hover{border-color:#FFF3E2}
+      .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.94rem;font-weight:600;color:#F6EAD8}
+      .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+      .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;flex:none;box-shadow:0 0 0 4px rgba(74,222,128,.22)}
+      .dot.closed{background:#F87171;box-shadow:0 0 0 4px rgba(248,113,113,.22)}
+      .stars{color:#F6C453;letter-spacing:2px;font-size:1rem}
+
+      /* ---------- Strip ---------- */
+      .strip{background:var(--green);color:#EDF5EA}
+      @media (prefers-color-scheme: dark){ .strip{background:#1D2F1B} }
+      .strip-in{display:flex;flex-wrap:wrap;gap:14px 34px;padding:18px 0;justify-content:space-between}
+      .strip-item{display:flex;gap:12px;align-items:flex-start;flex:1 1 220px}
+      .strip-item svg{flex:none;margin-top:2px}
+      .strip-item b{display:block;font-size:.98rem}
+      .strip-item span{font-size:.88rem;opacity:.85}
+
+      /* ---------- Highlights ---------- */
+      .dish-grid{display:grid;gap:20px;grid-template-columns:1fr}
+      @media(min-width:640px){ .dish-grid{grid-template-columns:1fr 1fr} }
+      @media(min-width:1020px){ .dish-grid{grid-template-columns:repeat(4,1fr)} }
+      .dish{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+      }
+      .dish figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative}
+      .dish figure img{width:100%;height:100%;object-fit:cover}
+      .dish .badge{
+        position:absolute;top:12px;left:12px;background:rgba(24,12,4,.78);color:#FFE9CF;
+        font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+        padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px);
+      }
+      .dish-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .dish-body h3{font-size:1.22rem;font-weight:700}
+      .dish-body p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+      .dish-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+      .price{font-weight:800;font-size:1.12rem;color:var(--accent)}
+      .price small{display:block;font-weight:600;font-size:.74rem;color:var(--muted)}
+      .add-btn{
+        display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;
+        background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.9rem;
+        padding:10px 16px;min-height:44px;
+      }
+      .add-btn:hover{background:var(--accent);color:#FFF7EC}
+
+      /* ---------- About ---------- */
+      .about{background:var(--bg-soft)}
+      .about-grid{display:grid;gap:36px;align-items:center}
+      @media(min-width:920px){ .about-grid{grid-template-columns:1.05fr 1fr;gap:54px} }
+      .about-photos{position:relative}
+      .about-photos .main{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+      .about-photos .small{
+        position:absolute;right:-6px;bottom:-26px;width:46%;aspect-ratio:1/1;object-fit:cover;
+        border-radius:18px;border:6px solid var(--bg-soft);box-shadow:var(--shadow);
+      }
+      @media(max-width:919px){ .about-photos{margin-bottom:22px} }
+      .about-copy h2{font-size:clamp(1.8rem,4.5vw,2.5rem);margin-bottom:14px}
+      .about-copy p{color:var(--muted);margin:0 0 14px}
+      .about-copy p b{color:var(--ink)}
+      .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:118px}
+      .stat b{font-family:"Playfair Display",serif;font-size:1.5rem;display:block;line-height:1.1;color:var(--accent)}
+      .stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+      /* ---------- Menu ---------- */
+      .menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+      .menu-tab{
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:10px 20px;font-weight:800;font-size:.94rem;min-height:46px;
+      }
+      .menu-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .menu-note{color:var(--muted);font-size:.9rem;margin:10px 0 22px}
+      .menu-list{display:grid;gap:0 44px}
+      @media(min-width:920px){ .menu-list{grid-template-columns:1fr 1fr} }
+      .menu-item{
+        display:flex;gap:14px;padding:18px 2px;border-bottom:1px dashed var(--line);align-items:flex-start;
+      }
+      .menu-item img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
+      .menu-item .noimg{width:14px;flex:none}
+      .menu-item-main{flex:1;min-width:0}
+      .menu-item-top{display:flex;align-items:baseline;gap:10px}
+      .menu-item h3{font-size:1.12rem;font-weight:700}
+      .leader{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+      .menu-item .mprice{font-weight:800;color:var(--accent);white-space:nowrap}
+      .menu-item p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+      .menu-item .chip{
+        display:inline-block;margin-top:7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+        text-transform:uppercase;color:var(--green);background:var(--green-soft);
+        padding:4px 9px;border-radius:999px;
+      }
+      .menu-add{
+        flex:none;width:44px;height:44px;border-radius:50%;border:0;margin-top:2px;
+        background:var(--accent-soft);color:var(--accent);font-size:1.35rem;font-weight:800;
+        display:grid;place-items:center;line-height:1;
+      }
+      .menu-add:hover{background:var(--accent);color:#FFF7EC}
+
+      /* ---------- Testimonials ---------- */
+      .quotes{display:grid;gap:20px}
+      @media(min-width:920px){ .quotes{grid-template-columns:repeat(3,1fr)} }
+      .quote{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;display:flex;flex-direction:column;gap:12px;
+      }
+      .quote .stars{font-size:.95rem}
+      .quote p{margin:0;font-size:1rem}
+      .quote footer{display:flex;align-items:center;gap:12px;margin-top:auto}
+      .avatar{
+        width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+        background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.95rem;
+      }
+      .quote footer b{display:block;font-size:.95rem;line-height:1.2}
+      .quote footer span{font-size:.82rem;color:var(--muted)}
+
+      /* ---------- Reservation / visit ---------- */
+      .visit{background:var(--bg-soft)}
+      .visit-grid{display:grid;gap:28px}
+      @media(min-width:960px){ .visit-grid{grid-template-columns:1.15fr .85fr;gap:40px} }
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:22px;
+        padding:26px;box-shadow:var(--shadow-sm);
+      }
+      .card h3{font-size:1.45rem;margin-bottom:6px}
+      .card>p{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+      form.res{display:grid;gap:14px}
+      .form-row{display:grid;gap:14px}
+      @media(min-width:560px){ .form-row{grid-template-columns:1fr 1fr} }
+      label.field{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+      label.field input,label.field select,label.field textarea{
+        font:inherit;font-weight:500;color:var(--ink);
+        background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;
+        padding:11px 13px;width:100%;
+      }
+      label.field textarea{min-height:76px;resize:vertical}
+      .form-msg{font-size:.9rem;font-weight:700;color:var(--green);min-height:1.3em;margin:0}
+      .info-list{display:grid;gap:18px;margin:0}
+      .info-item{display:flex;gap:14px}
+      .info-item .ic{
+        width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
+        background:var(--accent-soft);color:var(--accent);
+      }
+      .info-item b{display:block;margin-bottom:2px}
+      .info-item p,.info-item address{margin:0;color:var(--muted);font-size:.94rem;font-style:normal}
+      .hours{width:100%;border-collapse:collapse;font-size:.94rem}
+      .hours td{padding:7px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+      .hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
+      .hours tr.today td{color:var(--accent);font-weight:800}
+      .hours tr:last-child td{border-bottom:0}
+
+      /* ---------- Footer ---------- */
+      footer.site{background:#1C110A;color:#D9C6B2;margin-top:0}
+      @media (prefers-color-scheme: dark){ footer.site{background:#0D0805} }
+      .foot{display:grid;gap:28px;padding:48px 0 30px}
+      @media(min-width:860px){ .foot{grid-template-columns:1.3fr 1fr 1fr} }
+      footer.site h4{font-family:"Playfair Display",serif;color:#FFF3E2;margin:0 0 12px;font-size:1.15rem}
+      footer.site p,footer.site a{font-size:.93rem;color:#C9B299}
+      footer.site a{text-decoration:none;display:inline-block;padding:5px 0;min-height:32px}
+      footer.site a:hover{color:#FFF3E2}
+      .foot ul{list-style:none;margin:0;padding:0}
+      .foot-bottom{border-top:1px solid rgba(255,235,210,.14);padding:18px 0 24px;font-size:.84rem;color:#A98F74;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+      /* ---------- Cart ---------- */
+      .cart-bar{
+        position:fixed;left:50%;transform:translate(-50%,120px);bottom:18px;z-index:70;
+        background:var(--ink);color:var(--bg);border:0;border-radius:999px;
+        display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;
+        box-shadow:var(--shadow);font-weight:800;transition:transform .25s ease;
+        max-width:calc(100vw - 24px);
+      }
+      .cart-bar.show{transform:translate(-50%,0)}
+      .cart-bar .count{
+        background:var(--accent);color:#FFF7EC;border-radius:999px;min-width:26px;height:26px;
+        display:grid;place-items:center;font-size:.85rem;padding:0 7px;
+      }
+      .cart-bar .go{background:var(--wa);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+      .drawer-backdrop{
+        position:fixed;inset:0;background:rgba(15,7,2,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;
+      }
+      .drawer-backdrop.open{opacity:1;pointer-events:auto}
+      .drawer{
+        position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);z-index:90;
+        background:var(--bg);color:var(--ink);transform:translateX(105%);transition:transform .28s ease;
+        display:flex;flex-direction:column;box-shadow:var(--shadow);
+      }
+      .drawer.open{transform:translateX(0)}
+      .drawer-head{display:flex;align-items:center;gap:12px;padding:20px;border-bottom:1px solid var(--line)}
+      .drawer-head h3{font-size:1.35rem;flex:1}
+      .icon-btn{
+        width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);
+        display:grid;place-items:center;font-size:1.1rem;color:var(--ink);flex:none;
+      }
+      .drawer-body{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+      .cart-empty{color:var(--muted);text-align:center;padding:36px 10px}
+      .cart-line{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+      .cart-line-main{flex:1;min-width:0}
+      .cart-line-main b{display:block;font-size:.97rem}
+      .cart-line-main span{color:var(--muted);font-size:.85rem}
+      .qty{display:flex;align-items:center;gap:4px}
+      .qty button{
+        width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--line);
+        background:var(--surface-2);color:var(--ink);font-weight:800;font-size:1.05rem;display:grid;place-items:center;
+      }
+      .qty b{min-width:22px;text-align:center}
+      .cart-line .lp{font-weight:800;color:var(--accent);white-space:nowrap}
+      .seg{display:flex;background:var(--bg-soft);border-radius:999px;padding:4px;gap:4px}
+      .seg button{
+        flex:1;border:0;border-radius:999px;background:transparent;color:var(--muted);
+        font-weight:800;padding:10px;min-height:44px;font-size:.92rem;
+      }
+      .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+      .drawer-foot{border-top:1px solid var(--line);padding:18px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;background:var(--surface)}
+      .total-row{display:flex;justify-content:space-between;font-size:1.05rem}
+      .total-row b{font-size:1.25rem}
+      .drawer-foot .fine{font-size:.82rem;color:var(--muted);margin:0;text-align:center}
+      .wa-float{
+        position:fixed;right:18px;bottom:18px;z-index:65;width:58px;height:58px;border-radius:50%;
+        background:var(--wa);display:grid;place-items:center;box-shadow:var(--shadow);
+      }
+      .wa-float:hover{background:var(--wa-strong)}
+      body.cart-open .wa-float, body.has-cart .wa-float{bottom:92px}
+      .toast{
+        position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:95;
+        background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.92rem;
+        opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;max-width:calc(100vw - 32px);text-align:center;
+      }
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{transition:none !important}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#inicio" aria-label="Casa Mangue — início">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span><b>Casa Mangue</b><small>Cozinha nordestina · Recife</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#destaques">Destaques</a>
+          <a href="#sobre">A casa</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#reservas">Reservas</a>
+          <a href="#visita">Como chegar</a>
+        </nav>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/5581999990000?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Casa%20Mangue." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6-.22-.21-.47-.47-.64-.47h-.55c-.19 0-.49.07-.74.37-.26.29-.98.96-.98 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.04 4.82 4.26.67.29 1.2.46 1.61.59.67.22 1.29.18 1.77.11.54-.08 1.47-.6 1.8-1.18.33-.57.33-1.07.23-1.18-.09-.1-.23-.16-.48-.28z"/></svg>
+          Pedir agora
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <div class="hero-bg"><img src="images/5895311589.webp" alt="Moqueca de peixe e camarão na panela de barro, com arroz branco e farofa, servida na Casa Mangue" fetchpriority="high" /></div>
+        <div class="wrap">
+          <div class="hero-inner">
+            <span class="tag">Boa Viagem · Recife</span>
+            <h1>O sabor do Nordeste, <em>sem pressa</em> de ir embora</h1>
+            <p class="lead">Moqueca na panela de barro, peixe do dia direto do mercado e aquele baião de dois que abraça. Cozinha nordestina contemporânea, feita na hora, a 5 minutos da praia.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="#cardapio">Ver o cardápio</a>
+              <a class="btn btn-ghost" href="#reservas">Reservar uma mesa</a>
+            </div>
+            <div class="hero-meta">
+              <span><span class="dot" id="openDot"></span><span id="openText">Consultando horário…</span></span>
+              <span><span class="stars" aria-hidden="true">★★★★★</span> 4,9 · 1.240 avaliações</span>
+              <span>Entrega em Boa Viagem e Pina</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRIP -->
+      <div class="strip">
+        <div class="wrap strip-in">
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><b>Pedido pronto em ~35 min</b><span>Retirada no balcão ou entrega na região</span></div>
+          </div>
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+            <div><b>Reserva pelo WhatsApp</b><span>Confirmação em poucos minutos, sem aplicativo</span></div>
+          </div>
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <div><b>Ingredientes do dia</b><span>Peixe e verduras de feiras e mercados locais</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHTS -->
+      <section class="section" id="destaques">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="tag">Os queridinhos</span>
+            <h2>Pratos que fazem a casa</h2>
+            <p>Os mais pedidos da semana — toque em “Adicionar” e monte seu pedido. A gente confirma tudo pelo WhatsApp.</p>
+          </div>
+          <div class="dish-grid" id="dishGrid"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section about" id="sobre">
+        <div class="wrap about-grid">
+          <div class="about-photos">
+            <img class="main" src="images/14d64bbb8a.jpg" alt="Chef da Casa Mangue flambando uma panela na cozinha" loading="lazy" />
+            <img class="small" src="images/c5084fe1a2.jpg" alt="Salão da Casa Mangue com mesas postas e iluminação quente" loading="lazy" />
+          </div>
+          <div class="about-copy">
+            <span class="tag">A casa</span>
+            <h2>Receita de família, técnica de restaurante</h2>
+            <p>A Casa Mangue nasceu em <b>2016</b>, numa casa de esquina em Boa Viagem, com as receitas da <b>Dona Cleusa</b> — avó da chef Marina Albuquerque — e um fogão de seis bocas.</p>
+            <p>Hoje o cardápio mistura o repertório clássico pernambucano com técnica contemporânea: o peixe chega toda manhã, a macaxeira vem de Vitória de Santo Antão e o molho da moqueca ainda é o mesmo, apurado por horas, sem atalho.</p>
+            <p>É comida pra juntar gente: panela no centro da mesa, farofa crocante do lado e conversa que atravessa o almoço.</p>
+            <div class="stats">
+              <div class="stat"><b>10 anos</b><span>de casa aberta</span></div>
+              <div class="stat"><b>16 itens</b><span>no cardápio</span></div>
+              <div class="stat"><b>4,9 ★</b><span>nota dos clientes</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="section" id="cardapio">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="tag">Cardápio</span>
+            <h2>Pra comer aqui, levar ou pedir em casa</h2>
+            <p>Preços do salão e do delivery são os mesmos. Toque no + pra montar seu pedido.</p>
+          </div>
+          <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio" id="menuTabs"></div>
+          <p class="menu-note" id="menuNote"></p>
+          <div class="menu-list" id="menuList"></div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="tag">Quem já veio</span>
+            <h2>O que dizem da Casa Mangue</h2>
+          </div>
+          <div class="quotes">
+            <article class="quote">
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <p>“A moqueca é a melhor que já comi fora da casa da minha mãe — e olha que minha mãe é baiana. O pirão que acompanha é um espetáculo à parte.”</p>
+              <footer><span class="avatar" aria-hidden="true">FR</span><span><b>Fernanda Rocha</b><span>Moradora de Boa Viagem</span></span></footer>
+            </article>
+            <article class="quote">
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <p>“Reservei pelo WhatsApp pra um jantar de aniversário com 12 pessoas. Mesa pronta quando chegamos, atendimento impecável e a cartola de sobremesa fechou a noite.”</p>
+              <footer><span class="avatar" aria-hidden="true">DM</span><span><b>Diego Martins</b><span>Cliente de reservas</span></span></footer>
+            </article>
+            <article class="quote">
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <p>“Peço o baião de dois toda sexta no delivery do escritório. Chega quente, bem servido e com a farofa crocante separada, do jeito certo.”</p>
+              <footer><span class="avatar" aria-hidden="true">AS</span><span><b>Aline Souza</b><span>Cliente do delivery</span></span></footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESERVATION + VISIT -->
+      <section class="section visit" id="reservas">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="tag">Reservas e visita</span>
+            <h2>Guarde sua mesa</h2>
+            <p>Preencha ao lado e a gente abre a conversa no WhatsApp já com tudo pronto — é só confirmar por lá.</p>
+          </div>
+          <div class="visit-grid">
+            <div class="card">
+              <h3>Reservar pelo WhatsApp</h3>
+              <p>Sem cadastro e sem baixar nada. Respondemos dentro do horário de funcionamento.</p>
+              <form class="res" id="resForm">
+                <div class="form-row">
+                  <label class="field">Seu nome
+                    <input type="text" id="resName" autocomplete="name" placeholder="Ex.: Marina Silva" required />
+                  </label>
+                  <label class="field">Pessoas
+                    <select id="resPeople">
+                      <option value="2 pessoas">2 pessoas</option>
+                      <option value="1 pessoa">1 pessoa</option>
+                      <option value="3 pessoas">3 pessoas</option>
+                      <option value="4 pessoas">4 pessoas</option>
+                      <option value="5 pessoas">5 pessoas</option>
+                      <option value="6 pessoas">6 pessoas</option>
+                      <option value="7 pessoas">7 pessoas</option>
+                      <option value="8+ pessoas (grupo)">8+ pessoas (grupo)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label class="field">Data
+                    <input type="date" id="resDate" required />
+                  </label>
+                  <label class="field">Horário
+                    <select id="resTime"></select>
+                  </label>
+                </div>
+                <label class="field">Observações (opcional)
+                  <textarea id="resNotes" placeholder="Aniversário, mesa perto da janela, cadeira de bebê…"></textarea>
+                </label>
+                <button type="submit" class="btn btn-wa" style="width:100%">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6-.22-.21-.47-.47-.64-.47h-.55c-.19 0-.49.07-.74.37-.26.29-.98.96-.98 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.04 4.82 4.26.67.29 1.2.46 1.61.59.67.22 1.29.18 1.77.11.54-.08 1.47-.6 1.8-1.18.33-.57.33-1.07.23-1.18-.09-.1-.23-.16-.48-.28z"/></svg>
+                  Confirmar reserva no WhatsApp
+                </button>
+                <p class="form-msg" id="resMsg" role="status"></p>
+              </form>
+            </div>
+            <div class="card" id="visita">
+              <h3>Onde estamos</h3>
+              <p>Estacionamento no local e ponto de ônibus na esquina.</p>
+              <div class="info-list">
+                <div class="info-item">
+                  <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                  <div><b>Endereço</b><address>Av. Boa Viagem, 4200 — Boa Viagem<br />Recife · PE, 51021-000</address>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Boa+Viagem,+Recife,+PE" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;font-size:.9rem;display:inline-block;padding:6px 0;min-height:32px">Traçar rota no Google Maps →</a></div>
+                </div>
+                <div class="info-item">
+                  <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                  <div style="flex:1"><b>Horários</b>
+                    <table class="hours" id="hoursTable" aria-label="Horários de funcionamento">
+                      <tr data-days="1,2,3,4"><td>Segunda a quinta</td><td>11h30 – 15h · 18h – 23h</td></tr>
+                      <tr data-days="5,6"><td>Sexta e sábado</td><td>11h30 – 23h30</td></tr>
+                      <tr data-days="0"><td>Domingo</td><td>11h30 – 16h</td></tr>
+                    </table>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                  <div><b>Telefone e WhatsApp</b><p>(81) 99999-0000<br />(81) 3333-0000</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <h4>Casa Mangue</h4>
+            <p>Cozinha nordestina contemporânea em Boa Viagem, Recife. Panela de barro no centro da mesa desde 2016.</p>
+            <p style="margin-top:10px">Av. Boa Viagem, 4200 — Recife · PE</p>
+          </div>
+          <div>
+            <h4>Navegue</h4>
+            <ul>
+              <li><a href="#destaques">Destaques</a></li>
+              <li><a href="#cardapio">Cardápio</a></li>
+              <li><a href="#reservas">Reservas</a></li>
+              <li><a href="#visita">Horários e endereço</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Fale com a gente</h4>
+            <ul>
+              <li><a href="https://wa.me/5581999990000" target="_blank" rel="noopener">WhatsApp: (81) 99999-0000</a></li>
+              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram da casa</a></li>
+              <li><a href="mailto:contato@casamangue.com.br">contato@casamangue.com.br</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Casa Mangue. Todos os direitos reservados.</span>
+          <span>Restaurante fictício — página criada como demonstração de portfólio.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart bar -->
+    <div class="cart-bar" id="cartBar" role="region" aria-label="Resumo do pedido">
+      <span class="count" id="cartCount">0</span>
+      <span id="cartBarText">Seu pedido · R$ 0,00</span>
+      <button class="go" id="openCartBtn" type="button">Ver pedido</button>
+    </div>
+
+    <!-- Cart drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Seu pedido" aria-hidden="true">
+      <div class="drawer-head">
+        <h3>Seu pedido</h3>
+        <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Fechar pedido">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="seg" role="group" aria-label="Tipo de pedido">
+          <button type="button" id="segDelivery" aria-pressed="true">Entrega</button>
+          <button type="button" id="segPickup" aria-pressed="false">Retirada no balcão</button>
+        </div>
+        <div id="cartLines"></div>
+        <label class="field" id="addressField">Endereço de entrega
+          <input type="text" id="orderAddress" placeholder="Rua, número, bairro, complemento" autocomplete="street-address" />
+        </label>
+        <label class="field">Observações do pedido (opcional)
+          <textarea id="orderNotes" placeholder="Ponto da carne, sem coentro, troféu de pimenta à parte…"></textarea>
+        </label>
+      </div>
+      <div class="drawer-foot">
+        <div class="total-row"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+        <button class="btn btn-wa" id="sendOrderBtn" type="button" style="width:100%">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6-.22-.21-.47-.47-.64-.47h-.55c-.19 0-.49.07-.74.37-.26.29-.98.96-.98 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.04 4.82 4.26.67.29 1.2.46 1.61.59.67.22 1.29.18 1.77.11.54-.08 1.47-.6 1.8-1.18.33-.57.33-1.07.23-1.18-.09-.1-.23-.16-.48-.28z"/></svg>
+          Enviar pedido pelo WhatsApp
+        </button>
+        <p class="fine">Você confirma itens, pagamento e taxa de entrega na conversa.</p>
+      </div>
+    </aside>
+
+    <a class="wa-float" href="https://wa.me/5581999990000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Casa%20Mangue." target="_blank" rel="noopener" aria-label="Falar com a Casa Mangue no WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6-.22-.21-.47-.47-.64-.47h-.55c-.19 0-.49.07-.74.37-.26.29-.98.96-.98 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.04 4.82 4.26.67.29 1.2.46 1.61.59.67.22 1.29.18 1.77.11.54-.08 1.47-.6 1.8-1.18.33-.57.33-1.07.23-1.18-.09-.1-.23-.16-.48-.28z"/></svg>
+    </a>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      var WA_NUMBER = "5581999990000";
+      var BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+      function money(v){ return BRL.format(v); }
+      function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+
+      /* ---------------- Menu data ---------------- */
+      var MENU = [
+        { cat:"entradas", name:"Burrata com tomates confit", desc:"Burrata cremosa, tomates confit, pesto de manjericão e torradas de fermentação natural.", price:42, img:"images/37c1a5cb0b.jpg", alt:"Burrata com tomates cereja e manjericão" },
+        { cat:"entradas", name:"Bolinho de macaxeira (6 un.)", desc:"Macaxeira cremosa com queijo coalho, aioli de pimenta de cheiro. O petisco oficial da casa.", price:28 },
+        { cat:"entradas", name:"Casquinha de caranguejo", desc:"Caranguejo desfiado no leite de coco, gratinado com farofa crocante de castanha.", price:36 },
+        { cat:"entradas", name:"Ceviche do peixe do dia", desc:"Peixe fresco em leche de tigre de maracujá, cebola roxa, coentro e chips de batata-doce.", price:44, chip:"Leve e fresco" },
+        { cat:"principais", name:"Moqueca de peixe e camarão", desc:"Panela de barro com peixe do dia, camarões, leite de coco e dendê. Acompanha arroz, pirão e farofa. Serve 2 pessoas.", price:89, img:"images/5895311589.webp", alt:"Moqueca de peixe e camarão na panela de barro", chip:"Assinatura da casa" },
+        { cat:"principais", name:"Ancho na brasa", desc:"Corte de 300g na brasa, legumes grelhados, batatas rústicas e chimichurri de ervas frescas.", price:98, img:"images/e9ab86d9b7.jpg", alt:"Ancho grelhado fatiado com legumes" },
+        { cat:"principais", name:"Frutos do mar da casa", desc:"Camarão, polvo, mexilhão e lula salteados no azeite de dendê com vinagrete de manga. Serve 2 a 3 pessoas.", price:112, img:"images/561700423f.webp", alt:"Travessa de frutos do mar com camarões, polvo e mexilhões" },
+        { cat:"principais", name:"Fettuccine artesanal", desc:"Massa fresca da casa com ragu de carne de sol desfiada e queijo manteiga ralado na hora.", price:64, img:"images/d8a889dd1e.webp", alt:"Fettuccine artesanal com ervas e queijo" },
+        { cat:"principais", name:"Baião de dois da Casa Mangue", desc:"Arroz e feijão verde cremosos, carne de sol, queijo coalho tostado, vinagrete e farofa de manteiga de garrafa.", price:58 },
+        { cat:"principais", name:"Risoto de camarão", desc:"Arroz arbóreo, camarões salteados, bisque da casa e crocante de alho-poró.", price:86 },
+        { cat:"sobremesas", name:"Petit gâteau de chocolate", desc:"Bolinho de chocolate meio amargo com centro cremoso, sorvete de creme e crocante de castanha.", price:32, img:"images/0f598e49b4.jpg", alt:"Petit gâteau de chocolate com sorvete de creme" },
+        { cat:"sobremesas", name:"Cartola pernambucana", desc:"Banana frita na manteiga, queijo manteiga derretido, açúcar e canela. Tradição pura.", price:24, chip:"Clássico de PE" },
+        { cat:"sobremesas", name:"Cocada cremosa de colher", desc:"Coco fresco ralado grosso, servida morna com sorvete de tapioca.", price:22 },
+        { cat:"bebidas", name:"Caipirinha clássica", desc:"Cachaça artesanal, limão tahiti e rapadura. Também nas versões cajá e maracujá.", price:26, img:"images/9f93f2fad0.jpg", alt:"Caipirinha de limão com gelo em copo baixo" },
+        { cat:"bebidas", name:"Suco de cajá (500 ml)", desc:"Feito na hora, com a fruta da estação. Pergunte pelos sabores do dia.", price:14 },
+        { cat:"bebidas", name:"Água de coco gelada", desc:"Coco verde aberto na hora, direto da feira de Boa Viagem.", price:10 }
+      ];
+      var CATS = [
+        { id:"entradas", label:"Entradas", note:"Pra abrir o apetite enquanto a panela não chega." },
+        { id:"principais", label:"Principais", note:"Panelas pra dividir e cortes na brasa, feitos na hora." },
+        { id:"sobremesas", label:"Sobremesas", note:"O final feliz — a cartola é patrimônio afetivo da casa." },
+        { id:"bebidas", label:"Bebidas", note:"Clássicos de bar e sucos da estação, feitos na hora." }
+      ];
+      var HIGHLIGHTS = [
+        { idx:4, badge:"Mais pedido" },
+        { idx:5, badge:"Na brasa" },
+        { idx:6, badge:"Pra compartilhar" },
+        { idx:10, badge:"Sobremesa" }
+      ];
+
+      /* ---------------- Highlights ---------------- */
+      var dishGrid = document.getElementById("dishGrid");
+      HIGHLIGHTS.forEach(function(h){
+        var item = MENU[h.idx];
+        var card = document.createElement("article");
+        card.className = "dish";
+        card.innerHTML =
+          '<figure><img src="' + item.img + '" alt="' + item.alt + '" loading="lazy" />' +
+          '<span class="badge">' + h.badge + '</span></figure>' +
+          '<div class="dish-body"><h3>' + item.name + '</h3><p>' + item.desc + '</p>' +
+          '<div class="dish-foot"><span class="price">' + money(item.price) + '</span>' +
+          '<button type="button" class="add-btn" data-add="' + h.idx + '" aria-label="Adicionar ' + item.name + ' ao pedido">+ Adicionar</button></div></div>';
+        dishGrid.appendChild(card);
+      });
+
+      /* ---------------- Menu tabs ---------------- */
+      var tabsEl = document.getElementById("menuTabs");
+      var listEl = document.getElementById("menuList");
+      var noteEl = document.getElementById("menuNote");
+      CATS.forEach(function(c, i){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "menu-tab"; b.textContent = c.label;
+        b.setAttribute("role","tab"); b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+        b.addEventListener("click", function(){ selectCat(c.id); });
+        b.dataset.cat = c.id;
+        tabsEl.appendChild(b);
+      });
+      function selectCat(catId){
+        tabsEl.querySelectorAll(".menu-tab").forEach(function(t){
+          t.setAttribute("aria-selected", t.dataset.cat === catId ? "true" : "false");
+        });
+        var cat = CATS.filter(function(c){ return c.id === catId; })[0];
+        noteEl.textContent = cat.note;
+        listEl.innerHTML = "";
+        MENU.forEach(function(item, idx){
+          if (item.cat !== catId) return;
+          var row = document.createElement("div");
+          row.className = "menu-item";
+          var imgHtml = item.img
+            ? '<img src="' + item.img + '" alt="' + (item.alt || item.name) + '" loading="lazy" />'
+            : '<span class="noimg" aria-hidden="true"></span>';
+          row.innerHTML = imgHtml +
+            '<div class="menu-item-main"><div class="menu-item-top"><h3>' + item.name + '</h3>' +
+            '<span class="leader" aria-hidden="true"></span><span class="mprice">' + money(item.price) + '</span></div>' +
+            '<p>' + item.desc + '</p>' + (item.chip ? '<span class="chip">' + item.chip + '</span>' : '') + '</div>' +
+            '<button type="button" class="menu-add" data-add="' + idx + '" aria-label="Adicionar ' + item.name + ' ao pedido">+</button>';
+          listEl.appendChild(row);
+        });
+      }
+      selectCat("entradas");
+
+      /* ---------------- Cart ---------------- */
+      var cart = {}; // idx -> qty
+      var mode = "entrega";
+      var cartBar = document.getElementById("cartBar");
+      var cartCount = document.getElementById("cartCount");
+      var cartBarText = document.getElementById("cartBarText");
+      var cartLines = document.getElementById("cartLines");
+      var cartTotal = document.getElementById("cartTotal");
+      var drawer = document.getElementById("cartDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+      }
+      function cartEntries(){
+        return Object.keys(cart).filter(function(k){ return cart[k] > 0; })
+          .map(function(k){ return { idx: Number(k), qty: cart[k], item: MENU[Number(k)] }; });
+      }
+      function cartTotals(){
+        var e = cartEntries();
+        var count = e.reduce(function(s,x){ return s + x.qty; }, 0);
+        var total = e.reduce(function(s,x){ return s + x.qty * x.item.price; }, 0);
+        return { count: count, total: total };
+      }
+      function renderCart(){
+        var t = cartTotals();
+        cartCount.textContent = t.count;
+        cartBarText.textContent = "Seu pedido · " + money(t.total);
+        cartBar.classList.toggle("show", t.count > 0);
+        document.body.classList.toggle("has-cart", t.count > 0);
+        cartTotal.textContent = money(t.total);
+        var entries = cartEntries();
+        if (!entries.length){
+          cartLines.innerHTML = '<p class="cart-empty">Seu pedido está vazio.<br />Volte ao cardápio e toque no + dos pratos que quiser.</p>';
+          return;
+        }
+        cartLines.innerHTML = "";
+        entries.forEach(function(e){
+          var line = document.createElement("div");
+          line.className = "cart-line";
+          line.innerHTML =
+            '<div class="cart-line-main"><b>' + e.item.name + '</b><span>' + money(e.item.price) + ' cada</span></div>' +
+            '<div class="qty"><button type="button" data-dec="' + e.idx + '" aria-label="Diminuir quantidade de ' + e.item.name + '">−</button><b>' + e.qty + '</b>' +
+            '<button type="button" data-inc="' + e.idx + '" aria-label="Aumentar quantidade de ' + e.item.name + '">+</button></div>' +
+            '<span class="lp">' + money(e.item.price * e.qty) + '</span>';
+          cartLines.appendChild(line);
+        });
+      }
+      function addToCart(idx){
+        cart[idx] = (cart[idx] || 0) + 1;
+        renderCart();
+        showToast(MENU[idx].name + " adicionado ao pedido ✓");
+      }
+      document.addEventListener("click", function(ev){
+        var add = ev.target.closest("[data-add]");
+        if (add){ addToCart(Number(add.getAttribute("data-add"))); return; }
+        var inc = ev.target.closest("[data-inc]");
+        if (inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); return; }
+        var dec = ev.target.closest("[data-dec]");
+        if (dec){
+          var k = dec.getAttribute("data-dec");
+          cart[k]--;
+          if (cart[k] <= 0) delete cart[k];
+          renderCart();
+        }
+      });
+
+      function openCart(){
+        drawer.classList.add("open"); backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden","false");
+        document.body.classList.add("cart-open");
+      }
+      function closeCart(){
+        drawer.classList.remove("open"); backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden","true");
+        document.body.classList.remove("cart-open");
+      }
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      backdrop.addEventListener("click", closeCart);
+      document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeCart(); });
+
+      var segDelivery = document.getElementById("segDelivery");
+      var segPickup = document.getElementById("segPickup");
+      var addressField = document.getElementById("addressField");
+      function setMode(m){
+        mode = m;
+        segDelivery.setAttribute("aria-pressed", m === "entrega" ? "true" : "false");
+        segPickup.setAttribute("aria-pressed", m === "retirada" ? "true" : "false");
+        addressField.style.display = m === "entrega" ? "" : "none";
+      }
+      segDelivery.addEventListener("click", function(){ setMode("entrega"); });
+      segPickup.addEventListener("click", function(){ setMode("retirada"); });
+
+      document.getElementById("sendOrderBtn").addEventListener("click", function(){
+        var entries = cartEntries();
+        if (!entries.length){ showToast("Adicione pelo menos um prato ao pedido."); return; }
+        var lines = ["Olá, Casa Mangue! Quero fazer um pedido:", ""];
+        entries.forEach(function(e){
+          lines.push("• " + e.qty + "x " + e.item.name + " — " + money(e.item.price * e.qty));
+        });
+        var t = cartTotals();
+        lines.push("", "Total dos itens: " + money(t.total));
+        lines.push("Tipo: " + (mode === "entrega" ? "Entrega" : "Retirada no balcão"));
+        if (mode === "entrega"){
+          var addr = document.getElementById("orderAddress").value.trim();
+          lines.push("Endereço: " + (addr || "(informar na conversa)"));
+        }
+        var notes = document.getElementById("orderNotes").value.trim();
+        if (notes) lines.push("Observações: " + notes);
+        window.open(waLink(lines.join("\n")), "_blank", "noopener");
+      });
+
+      renderCart();
+
+      /* ---------------- Opening hours ---------------- */
+      // Schedule: [open1, close1, open2, close2] in minutes; null = no second shift
+      var SCHEDULE = {
+        0: [690, 960, null, null],        // Sunday 11:30–16:00
+        1: [690, 900, 1080, 1380],        // Mon–Thu 11:30–15:00, 18:00–23:00
+        2: [690, 900, 1080, 1380],
+        3: [690, 900, 1080, 1380],
+        4: [690, 900, 1080, 1380],
+        5: [690, 1410, null, null],       // Fri–Sat 11:30–23:30
+        6: [690, 1410, null, null]
+      };
+      function fmtTime(min){
+        var h = Math.floor(min/60), m = min % 60;
+        return h + "h" + (m ? String(m).padStart(2,"0") : "");
+      }
+      function fmtHHMM(min){
+        return String(Math.floor(min/60)).padStart(2,"0") + ":" + String(min % 60).padStart(2,"0");
+      }
+
+      /* Relógio do restaurante: sempre no fuso de Recife, independente de onde o visitante está. */
+      var TZ = "America/Recife";
+      var tzFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit",
+        hour:"2-digit", minute:"2-digit", weekday:"short", hourCycle:"h23"
+      });
+      var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+      function recifeNow(){
+        var p = {};
+        tzFmt.formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+        return {
+          iso: p.year + "-" + p.month + "-" + p.day,
+          day: WD[p.weekday],
+          mins: (Number(p.hour) % 24) * 60 + Number(p.minute)
+        };
+      }
+      // Soma dias a uma data "AAAA-MM-DD" sem depender do fuso do navegador.
+      function addDaysIso(isoStr, n){
+        var a = isoStr.split("-").map(Number);
+        var d = new Date(Date.UTC(a[0], a[1]-1, a[2] + n));
+        return d.toISOString().slice(0,10);
+      }
+      // Antecedência mínima para reservar no mesmo dia (minutos).
+      var MIN_LEAD = 30;
+
+      /* ---------------- Reservation ---------------- */
+      var resDate = document.getElementById("resDate");
+      var resTime = document.getElementById("resTime");
+      // Dia da semana de uma data "AAAA-MM-DD" (meio-dia UTC: imune ao fuso do navegador).
+      function weekdayOf(isoStr){ return new Date(isoStr + "T12:00:00Z").getUTCDay(); }
+      // Horários disponíveis para a data: dentro do expediente, última mesa 1h antes de fechar
+      // e, se for hoje em Recife, só horários com pelo menos MIN_LEAD minutos de antecedência.
+      function slotsFor(isoStr){
+        var s = SCHEDULE[weekdayOf(isoStr)];
+        var shifts = [[s[0], s[1]]];
+        if (s[2] !== null) shifts.push([s[2], s[3]]);
+        var now = recifeNow();
+        var minStart = isoStr === now.iso ? now.mins + MIN_LEAD : -1;
+        var out = [];
+        shifts.forEach(function(sh){
+          for (var t = sh[0]; t <= sh[1] - 60; t += 30){ if (t >= minStart) out.push(t); }
+        });
+        return { slots: out, shifts: shifts };
+      }
+      var todayIso = recifeNow().iso;
+      resDate.min = todayIso;
+      // Se hoje não tem mais horário, já abre o formulário no dia seguinte.
+      resDate.value = slotsFor(todayIso).slots.length ? todayIso : addDaysIso(todayIso, 1);
+      function fillTimeSlots(){
+        var prev = resTime.value;
+        resTime.innerHTML = "";
+        if (!resDate.value || resDate.value < resDate.min){
+          resTime.disabled = true;
+          resTime.innerHTML = '<option value="">Escolha uma data válida</option>';
+          return;
+        }
+        var r = slotsFor(resDate.value);
+        if (!r.slots.length){
+          resTime.disabled = true;
+          resTime.innerHTML = '<option value="">Sem horários hoje — escolha outro dia</option>';
+          return;
+        }
+        resTime.disabled = false;
+        r.slots.forEach(function(t){
+          var opt = document.createElement("option");
+          opt.value = fmtHHMM(t);
+          opt.textContent = fmtHHMM(t);
+          resTime.appendChild(opt);
+        });
+        // Prefere um horário de jantar; mantém a escolha anterior se ainda for válida.
+        var preferred = r.shifts.length > 1 ? fmtHHMM(r.shifts[1][0] + 90) : fmtHHMM(r.shifts[0][0] + 60);
+        var values = r.slots.map(fmtHHMM);
+        resTime.value = values.indexOf(prev) >= 0 ? prev : (values.indexOf(preferred) >= 0 ? preferred : values[0]);
+      }
+      fillTimeSlots();
+      resDate.addEventListener("change", fillTimeSlots);
+      document.getElementById("resForm").addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var name = document.getElementById("resName").value.trim();
+        if (!name){ showToast("Preencha seu nome pra gente te chamar na reserva."); return; }
+        // Revalida: a página pode ter ficado aberta e o horário escolhido já ter passado.
+        var chosen = resTime.value;
+        fillTimeSlots();
+        if (!resTime.value){ showToast("Escolha uma data e um horário disponíveis."); return; }
+        if (resTime.value !== chosen){ showToast("O horário " + chosen + " já passou. Confira o novo horário e envie de novo."); return; }
+        var d = new Date(resDate.value + "T12:00:00Z");
+        var dateStr = d.toLocaleDateString("pt-BR", { weekday:"long", day:"2-digit", month:"long", timeZone:"UTC" });
+        var people = document.getElementById("resPeople").value;
+        var time = document.getElementById("resTime").value;
+        var notes = document.getElementById("resNotes").value.trim();
+        var lines = [
+          "Olá, Casa Mangue! Quero reservar uma mesa:",
+          "",
+          "Nome: " + name,
+          "Data: " + dateStr,
+          "Horário: " + time,
+          "Pessoas: " + people
+        ];
+        if (notes) lines.push("Observações: " + notes);
+        document.getElementById("resMsg").textContent = "Abrindo o WhatsApp com sua reserva pronta — é só enviar por lá. ✓";
+        window.open(waLink(lines.join("\n")), "_blank", "noopener");
+      });
+
+      /* ---------------- Open-now + today's hours ---------------- */
+      (function(){
+        var now = recifeNow();
+        var day = now.day;
+        var mins = now.mins;
+        var s = SCHEDULE[day];
+        var open = (mins >= s[0] && mins < s[1]) || (s[2] !== null && mins >= s[2] && mins < s[3]);
+        var dot = document.getElementById("openDot");
+        var txt = document.getElementById("openText");
+        if (open){
+          var closes = (s[2] !== null && mins >= s[2]) ? s[3] : s[1];
+          txt.textContent = "Aberto agora · fecha às " + fmtTime(closes);
+        } else {
+          dot.classList.add("closed");
+          var nextOpen = null;
+          if (mins < s[0]) nextOpen = s[0];
+          else if (s[2] !== null && mins < s[2]) nextOpen = s[2];
+          if (nextOpen !== null) txt.textContent = "Fechado agora · abre hoje às " + fmtTime(nextOpen);
+          else {
+            var tmr = SCHEDULE[(day+1) % 7];
+            txt.textContent = "Fechado agora · abre amanhã às " + fmtTime(tmr[0]);
+          }
+        }
+        document.querySelectorAll("#hoursTable tr").forEach(function(tr){
+          var days = tr.getAttribute("data-days").split(",").map(Number);
+          if (days.indexOf(day) >= 0) tr.classList.add("today");
+        });
+      })();
+    </script>
+  </body>
+</html>
